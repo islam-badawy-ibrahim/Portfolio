@@ -1,96 +1,55 @@
-/* Islam Badawy Ibrahim — portfolio interactions.
-   Kept small on purpose: menu, active section, copy-email. Content works without JS. */
-
+/* shared behaviour: mobile nav, copy email, scroll spy */
 (function () {
-  "use strict";
-
-  var doc = document;
-
-  /* Mobile menu */
-  var toggle = doc.getElementById("navToggle");
-  var mobileNav = doc.getElementById("mobileNav");
-
-  function closeMenu() {
-    if (!mobileNav || !toggle) return;
-    mobileNav.hidden = true;
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
-  }
-
-  if (toggle && mobileNav) {
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") === "true";
-      if (open) {
-        closeMenu();
-      } else {
-        mobileNav.hidden = false;
-        toggle.setAttribute("aria-expanded", "true");
-        toggle.setAttribute("aria-label", "Close menu");
-      }
+  var btn = document.querySelector('[data-nav-toggle]');
+  var panel = document.getElementById(btn && btn.getAttribute('aria-controls'));
+  if (btn && panel) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
     });
-
-    mobileNav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) closeMenu();
-    });
-
-    doc.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
+    panel.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { btn.setAttribute('aria-expanded', 'false'); panel.hidden = true; }
     });
   }
 
-  /* Active section in the header nav */
-  var navLinks = Array.prototype.slice.call(doc.querySelectorAll(".nav a"));
-  var sections = navLinks
-    .map(function (link) { return doc.querySelector(link.getAttribute("href")); })
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window && sections.length) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var id = "#" + entry.target.id;
-          navLinks.forEach(function (link) {
-            link.classList.toggle("is-active", link.getAttribute("href") === id);
-          });
-        });
-      },
-      { rootMargin: "-72px 0px -60% 0px", threshold: 0 }
-    );
-    sections.forEach(function (section) { observer.observe(section); });
-  }
-
-  /* Copy email */
-  var copyBtn = doc.getElementById("copyEmail");
-  var toast = doc.getElementById("toast");
-
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    window.clearTimeout(showToast._timer);
-    showToast._timer = window.setTimeout(function () {
-      toast.classList.remove("is-visible");
-    }, 1800);
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var email = copyBtn.getAttribute("data-email");
-      if (!email) return;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(
-          function () { showToast("Email copied"); },
-          function () { showToast(email); }
-        );
-      } else {
-        showToast(email);
-      }
+  var copy = document.querySelector('[data-copy]');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      var text = copy.getAttribute('data-copy');
+      var done = function () {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = 'Email copied';
+        t.classList.add('is-visible');
+        setTimeout(function () { t.classList.remove('is-visible'); }, 1600);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, done); } else { done(); }
     });
   }
 
-  /* Footer year */
-  var year = doc.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
+  var links = [].slice.call(document.querySelectorAll('.nav a, .mast-nav a, .rail-link'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      (byId[id] = byId[id] || []).push(a);
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var set = byId[en.target.id];
+        if (!set) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); a.classList.remove('is-current'); });
+        set.forEach(function (a) { a.setAttribute('aria-current', 'true'); a.classList.add('is-current'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
 })();
