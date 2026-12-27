@@ -1,468 +1,376 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Islam Ibrahim | Developer Portfolio</title>
-    <meta name="description"
-        content="Professional portfolio of Islam Ibrahim, Computer Science Student and Aspiring Data Science Specialist.">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Islam Badawy Ibrahim — AI &amp; Machine Learning</title>
+<meta name="description" content="Islam Badawy Ibrahim, Computer Science and AI student at Beni Suef University. Machine learning projects built end to end with Python and scikit-learn." />
+<meta name="author" content="Islam Badawy Ibrahim" />
+<meta name="theme-color" content="#ffffff" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;600;800&display=swap"
-        rel="stylesheet">
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Islam Badawy Ibrahim — AI &amp; Machine Learning" />
+<meta property="og:description" content="CS and AI student at Beni Suef University. Machine learning models built end to end — Arabic sentiment classification on HARD at 94.1% held-out accuracy." />
+<meta property="og:url" content="https://islam-ibraim.netlify.app/" />
+<meta name="twitter:card" content="summary" />
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2024'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='27' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EIB%3C/text%3E%3C/svg%3E" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#007AFF',
-                        dark: '#0a0a0a',
-                        darker: '#121212'
-                    },
-                    fontFamily: {
-                        inter: ['Inter', 'sans-serif'],
-                        outfit: ['Outfit', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/geistmono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="bg-dark text-light antialiased selection-primary">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav class="navbar glass fixed w-full top-0 z-50 transition-all py-4 px-6 md:px-12 flex justify-between items-center"
-        id="navbar">
-        <a href="#home" class="font-outfit text-2xl font-bold tracking-tight glow-hover">Islam<span
-                class="text-primary">.</span></a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-name">Islam Badawy Ibrahim</span>
+      <span class="brand-role mono">AI &amp; ML</span>
+    </a>
 
-        <div class="hidden md:flex space-x-8 font-inter text-sm font-medium">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#certifications" class="nav-link">Certifications</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#contact" class="nav-link">Contact</a>
-        </div>
-
-        <button class="md:hidden text-2xl focus:outline-none text-light" aria-label="Toggle menu" id="mobile-menu-btn">
-            <i class="fas fa-bars"></i>
-        </button>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#work">Work</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
     </nav>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu"
-        class="fixed inset-0 bg-darker z-40 hidden flex-col justify-center items-center space-y-8 glass font-inter text-xl font-medium transition-opacity opacity-0">
-        <a href="#about" class="nav-link mobile-link">About</a>
-        <a href="#certifications" class="nav-link mobile-link">Certifications</a>
-        <a href="#projects" class="nav-link mobile-link">Projects</a>
-        <a href="#contact" class="nav-link mobile-link">Contact</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" id="mobileNav" aria-label="Sections" hidden>
+    <a href="#about">About</a>
+    <a href="#focus">Focus</a>
+    <a href="#work">Work</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow mono">Machine learning · Computer science</p>
+        <h1>Islam Badawy Ibrahim</h1>
+        <p class="hero-sub">
+          Third-year Computer Science and Artificial Intelligence student at Beni Suef University.
+          I build models end to end and report what they actually do.
+        </p>
+        <p class="hero-body">
+          Most of my work is classical machine learning with Python and scikit-learn: cleaning a real
+          dataset, choosing the model on cross-validation, and touching the test set once. The rest is
+          the engineering around it — SQL, C++, and enough Git to keep it reproducible.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work">See the work</a>
+          <a class="btn btn-quiet" href="https://github.com/islam-badawy-ibrahim" target="_blank" rel="noopener noreferrer">
+            GitHub
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5h-1.5V4.6L6.2 11 5 9.8l6.4-6.3H9V2ZM2 4h4v1.5H3.5v8h8V10H13v4H2V4Z"/></svg>
+          </a>
+        </div>
+
+        <ul class="hero-meta mono">
+          <li>Class of 2028</li>
+          <li>Beni Suef University</li>
+          <li>Egypt</li>
+        </ul>
+      </div>
+
+      <figure class="spec">
+        <div class="spec-head mono">
+          <span>model&nbsp;summary</span>
+          <span class="spec-id">arabic-sentiment-hard</span>
+        </div>
+        <table class="spec-table">
+          <tbody>
+            <tr><th scope="row">dataset</th><td>HARD · 105,698 reviews</td></tr>
+            <tr><th scope="row">features</th><td>TF-IDF · word&nbsp;1–2 + char&nbsp;3–5</td></tr>
+            <tr><th scope="row">models</th><td>LinearSVC · LogReg · NB</td></tr>
+            <tr><th scope="row">selection</th><td>5-fold cross-validation</td></tr>
+            <tr><th scope="row">test set</th><td>21,140 · one pass</td></tr>
+          </tbody>
+        </table>
+        <div class="spec-score">
+          <span class="spec-value">94.1%</span>
+          <span class="spec-note mono">held-out accuracy<br />LogisticRegression()</span>
+        </div>
+        <figcaption class="mono">Fig. 1 — the model I would show first.</figcaption>
+      </figure>
     </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section id="home"
-        class="min-h-screen flex items-center justify-center relative overflow-hidden px-6 hero-padding bg-dark">
-        <!-- Background decorative elements -->
-        <div
-            class="absolute top-1/4 left-0 w-full max-w-lg h-96 bg-primary opacity-20 rounded-full blur-[120px] pointer-events-none mix-blend-screen overflow-hidden">
+  <!-- NUMBERS -->
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt class="mono">94.1%</dt><dd>held-out accuracy</dd></div>
+      <div><dt class="mono">105,698</dt><dd>reviews modelled</dd></div>
+      <div><dt class="mono">21,140</dt><dd>test reviews, used once</dd></div>
+      <div><dt class="mono">5-fold</dt><dd>cross-validation</dd></div>
+    </dl>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num mono">01</p>
+        <h2>About</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-main">
+          <p class="lead">
+            I study Computer Science and Artificial Intelligence at Beni Suef University, class of
+            2024–2028, on the AI and Machine Learning track.
+          </p>
+          <p>
+            I learn by building. So far that means a sentiment classifier on a noisy Arabic dataset,
+            a regression model for football market values, and the databases and C++ systems underneath
+            them. Each one taught me something a tutorial would not: that a clean split matters more
+            than a clever model, and that 94% on a noisy benchmark can be the ceiling rather than a
+            shortfall.
+          </p>
+          <p>
+            My habit is to measure before I claim. Pick the model on cross-validation, keep the test set
+            untouched until the end, and read the confusion matrix instead of only the accuracy. Next I
+            want to run a transformer baseline, AraBERT, on the same split to see what it actually buys
+            over TF-IDF.
+          </p>
         </div>
-        <div
-            class="absolute bottom-1/4 right-0 w-full max-w-md h-64 bg-purple-500 opacity-10 rounded-full blur-[100px] pointer-events-none mix-blend-screen overflow-hidden">
-        </div>
 
-        <div class="container-max w-full z-10 flex flex-col items-center justify-center text-center reveal-up">
-            <div class="flex-1 w-full flex flex-col items-center">
-                <p class="font-inter text-primary font-medium tracking-wide mb-3 animate-fade-in">&lt; /&gt;
-                </p>
-                <h1
-                    class="font-outfit text-5xl md:text-7xl font-extrabold leading-tight mb-4 animate-slide-up text-white">
-                    Islam Ibrahim
-                </h1>
-                <h2
-                    class="font-inter text-xl md:text-2xl text-gray-300 font-light mb-[40px] animate-slide-up animation-delay-100 max-w-2xl">
-                    Computer Science Student <span class="text-primary">|</span> Future Data Science Specialist
-                </h2>
+        <aside class="about-side">
+          <img class="portrait" src="assets/profile.jpg" alt="Islam Badawy Ibrahim" width="560" height="560" loading="lazy" />
+          <dl class="details">
+            <div><dt class="mono">education</dt><dd>B.Sc. Computer Science &amp; AI, Beni Suef University</dd></div>
+            <div><dt class="mono">year</dt><dd>Third year, class of 2028</dd></div>
+            <div><dt class="mono">languages</dt><dd>Arabic (native), English (B2, EF SET)</dd></div>
+            <div><dt class="mono">now</dt><dd>scikit-learn, moving toward transformers</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-                <div
-                    class="flex flex-col sm:flex-row justify-center items-center animate-slide-up animation-delay-200 gap-[15px] w-full sm:w-auto px-4 sm:px-0">
-                    <a href="#projects"
-                        class="btn btn-primary group flex items-center justify-center icon-gap w-full sm:w-auto">
-                        <i class="fab fa-github transition-transform group-hover:-translate-y-1"></i>
-                        View My GitHub Projects
-                    </a>
-                    <a href="#contact" class="btn btn-outline w-full sm:w-auto">
-                        Contact Me
-                    </a>
-                </div>
-            </div>
-        </div>
+  <!-- FOCUS -->
+  <section class="section section-alt" id="focus">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num mono">02</p>
+        <h2>Focus</h2>
+      </div>
 
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <a href="#about" class="text-gray-400 hover:text-primary transition-colors cursor-pointer"
-                aria-label="Scroll down">
-                <i class="fas fa-chevron-down text-2xl"></i>
+      <div class="focus-list">
+        <article class="focus-row">
+          <h3>Machine learning</h3>
+          <p>
+            Supervised learning with scikit-learn: classification and regression, feature engineering,
+            and honest model comparison. TF-IDF and n-gram features for text, cross-validation for
+            choosing between models.
+          </p>
+          <ul class="chips mono"><li>scikit-learn</li><li>TF-IDF</li><li>n-grams</li><li>cross-validation</li></ul>
+        </article>
+
+        <article class="focus-row">
+          <h3>Evaluation</h3>
+          <p>
+            Accuracy is where the reading starts, not where it ends. I look at precision, recall and F1
+            per class, and at the confusion matrix to see which examples the model gets wrong and why.
+          </p>
+          <ul class="chips mono"><li>F1</li><li>precision / recall</li><li>confusion matrix</li><li>label noise</li></ul>
+        </article>
+
+        <article class="focus-row">
+          <h3>Data and SQL</h3>
+          <p>
+            Python for analysis and cleaning, turning messy text and tabular data into something a model
+            can use. Relational schema design and SQL for the questions that belong in the database.
+          </p>
+          <ul class="chips mono"><li>Python</li><li>data cleaning</li><li>SQL</li><li>schema design</li></ul>
+        </article>
+
+        <article class="focus-row">
+          <h3>Engineering</h3>
+          <p>
+            Code someone else can read: C++ with object-oriented design and data structures, Python,
+            Git for version control, and the Linux command line.
+          </p>
+          <ul class="chips mono"><li>Python</li><li>C++</li><li>OOP</li><li>Git</li><li>Linux</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num mono">03</p>
+        <h2>Work</h2>
+      </div>
+
+      <article class="feature">
+        <div class="feature-main">
+          <p class="feature-kicker mono">Featured · Dec 2026</p>
+          <h3>Arabic Sentiment Classification on HARD</h3>
+          <p class="feature-lede">
+            A binary sentiment classifier for Arabic hotel reviews, built on the HARD benchmark and
+            evaluated once on a held-out test set.
+          </p>
+          <ul class="bullets">
+            <li>105,698 hotel reviews, balanced between positive and negative.</li>
+            <li>TF-IDF features — word 1–2 grams plus character 3–5 grams — fit on the training split only.</li>
+            <li>LinearSVC, Logistic Regression and Multinomial Naive Bayes compared with 5-fold cross-validation; Logistic Regression won on cross-validated F1.</li>
+            <li>94.1% accuracy on 21,140 held-out reviews. Close to the practical ceiling: HARD carries label noise, and published results sit around 94–96%.</li>
+          </ul>
+          <div class="feature-foot">
+            <a class="btn btn-solid btn-sm" href="https://github.com/islam-badawy-ibrahim/arabic-sentiment-hard" target="_blank" rel="noopener noreferrer">
+              Repository
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5h-1.5V4.6L6.2 11 5 9.8l6.4-6.3H9V2ZM2 4h4v1.5H3.5v8h8V10H13v4H2V4Z"/></svg>
             </a>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section-padding px-6 md:px-12 bg-darker relative">
-        <div class="container-max">
-            <div class="mb-16 reveal-up">
-                <h2 class="section-title">01. <span class="text-white">About Me</span></h2>
-                <div class="w-24 h-1 bg-primary rounded-full mt-4"></div>
-            </div>
-
-            <div class="flex flex-col md:flex-row gap-12 items-center">
-                <div class="w-full md:w-1/3 reveal-up">
-                    <div class="relative aspect-[3/4] w-64 mx-auto md:w-full max-w-[280px] group">
-                        <!-- Placeholder for Profile Photo -->
-                        <div
-                            class="absolute inset-0 bg-primary rounded-2xl translate-x-4 translate-y-4 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 -z-10">
-                        </div>
-                        <div
-                            class="w-full h-full bg-gray-800 rounded-2xl border-2 border-primary/30 flex items-center justify-center overflow-hidden relative z-10 glass-photo transition-all duration-300">
-                            <!-- Fallback icon while no image is provided -->
-                            <i class="fas fa-user-astronaut text-7xl text-gray-500 opacity-50 absolute z-0"></i>
-                            <div
-                                class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent mix-blend-overlay z-20 pointer-events-none">
-                            </div>
-
-                            <!-- User Profile Picture -->
-                            <img src="assets/media__1773426148607.jpg" alt="Islam Ibrahim"
-                                class="w-full h-full object-cover object-top mix-blend-luminosity hover:mix-blend-normal transition-all duration-500 z-10">
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="w-full md:w-2/3 space-y-6 font-inter text-gray-300 leading-relaxed text-lg reveal-up delay-100">
-                    <div>
-                        <p>
-                            A <span class="text-primary font-semibold">2nd-year CS student</span> at Beni Suef
-                            University,
-                            dedicated to bridging software engineering and data intelligence.
-                        </p>
-                        <p>
-                            My academic journey is fueled by a high-discipline background, which has instilled in me
-                            a deep appreciation for systems thinking, efficiency, and solving real-world challenges
-                            through technology.
-                        </p>
-                        <p>
-                            I am multilingual, holding an <span class="text-white">English B2 certification</span>,
-                            and currently expanding my linguistic horizons. I am highly motivated to pursue
-                            <strong class="text-primary">advanced academic opportunities</strong> within a vibrant
-                            international environment,
-                            aiming to specialize in Computer Science and contribute to global digital transformation.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-3 mt-6">
-                        <span class="skill-tag">Software Engineering</span>
-                        <span class="skill-tag">Data Science</span>
-                        <span class="skill-tag">C++</span>
-                        <span class="skill-tag">OOP</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">Python</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section id="certifications" class="section-padding px-6 md:px-12 relative overflow-hidden bg-dark w-full">
-        <!-- Glow effect -->
-        <div
-            class="absolute top-1/2 right-0 w-[500px] max-w-[100vw] h-[500px] bg-primary opacity-5 rounded-full blur-[150px] pointer-events-none -translate-y-1/2 overflow-hidden">
+            <ul class="chips mono"><li>Python</li><li>scikit-learn</li><li>TF-IDF</li><li>classification</li></ul>
+          </div>
         </div>
 
-        <div class="container-max z-10 relative">
-            <div class="mb-16 reveal-up">
-                <h2 class="section-title">02. <span class="text-white">Professional Certifications</span></h2>
-                <div class="w-24 h-1 bg-primary rounded-full mt-4"></div>
-            </div>
-
-            <div class="grid-3-cols">
-                <!-- Cert 1 -->
-                <div
-                    class="glass-card flex flex-col items-center text-center h-full p-6 sm:p-8 rounded-2xl group cursor-pointer reveal-up hover-lift border border-white/5 hover:border-primary/50 transition-all duration-300">
-                    <div class="flex items-center justify-center bg-gray-800/80 rounded-[12px] group-hover:bg-primary/20 transition-colors duration-300 shrink-0 mb-[20px]"
-                        style="width: 78px; height: 78px; padding: 15px;">
-                        <i class="fas fa-brain text-primary group-hover:text-white transition-colors"
-                            style="font-size: 48px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"></i>
-                    </div>
-                    <div class="flex-grow w-full flex flex-col items-center">
-                        <h3 class="font-outfit text-xl font-bold text-white group-hover:text-primary transition-colors">
-                            Cisco: Introduction to Modern AI</h3>
-                        <p class="font-inter text-sm text-gray-400 mt-2 mb-6">Issued: Feb 2026</p>
-                    </div>
-                    <a href="https://drive.google.com/file/d/1OTk06yde0vAUGcTL7e9sp0kjjPNrgC_4/view?usp=drive_link"
-                        target="_blank" rel="noopener noreferrer"
-                        class="btn btn-sm btn-outline-primary mt-auto w-full max-w-[200px]">
-                        View Certificate <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Cert 2 -->
-                <div
-                    class="glass-card flex flex-col items-center text-center h-full p-6 sm:p-8 rounded-2xl group cursor-pointer reveal-up delay-100 hover-lift border border-white/5 hover:border-primary/50 transition-all duration-300">
-                    <div class="flex items-center justify-center bg-gray-800/80 rounded-[12px] group-hover:bg-primary/20 transition-colors duration-300 shrink-0 mb-[20px]"
-                        style="width: 78px; height: 78px; padding: 15px;">
-                        <!-- Fixed missing icon by using fa-database instead of fa-chart-network -->
-                        <i class="fas fa-database text-primary group-hover:text-white transition-colors"
-                            style="font-size: 48px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"></i>
-                    </div>
-                    <div class="flex-grow w-full flex flex-col items-center">
-                        <h3 class="font-outfit text-xl font-bold text-white group-hover:text-primary transition-colors">
-                            Cisco: Introduction to Data Science</h3>
-                        <p class="font-inter text-sm text-gray-400 mt-2 mb-6">Issued: Feb 2026</p>
-                    </div>
-                    <a href="https://drive.google.com/file/d/18R-CvHgNCEbE2juT7PcS1W74sVtjguAx/view?usp=drive_link"
-                        target="_blank" rel="noopener noreferrer"
-                        class="btn btn-sm btn-outline-primary mt-auto w-full max-w-[200px]">
-                        View Certificate <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Cert 3 -->
-                <div
-                    class="glass-card flex flex-col items-center text-center h-full p-6 sm:p-8 rounded-2xl group cursor-pointer reveal-up delay-200 hover-lift border border-white/5 hover:border-primary/50 transition-all duration-300">
-                    <div class="flex items-center justify-center bg-gray-800/80 rounded-[12px] group-hover:bg-primary/20 transition-colors duration-300 shrink-0 mb-[20px]"
-                        style="width: 78px; height: 78px; padding: 15px;">
-                        <i class="fas fa-language text-primary group-hover:text-white transition-colors"
-                            style="font-size: 48px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;"></i>
-                    </div>
-                    <div class="flex-grow w-full flex flex-col items-center">
-                        <h3 class="font-outfit text-xl font-bold text-white group-hover:text-primary transition-colors">
-                            EF SET English Certificate</h3>
-                        <p class="font-inter text-sm text-gray-400 mt-2 mb-6">Level: B2</p>
-                    </div>
-                    <a href="https://drive.google.com/file/d/1UEGHCdlVFYvkN_n-aIr3p9IATK0FISXL/view?usp=drive_link"
-                        target="_blank" rel="noopener noreferrer"
-                        class="btn btn-sm btn-outline-primary mt-auto w-full max-w-[200px]">
-                        View Certificate <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                    </a>
-                </div>
-            </div>
+        <div class="feature-side">
+          <div class="side-metric">
+            <span class="side-value">94.1%</span>
+            <span class="side-label mono">accuracy, held-out set</span>
+          </div>
+          <dl class="side-list">
+            <div><dt class="mono">dataset</dt><dd>HARD</dd></div>
+            <div><dt class="mono">reviews</dt><dd>105,698</dd></div>
+            <div><dt class="mono">test size</dt><dd>21,140</dd></div>
+            <div><dt class="mono">selected by</dt><dd>5-fold CV</dd></div>
+          </dl>
         </div>
-    </section>
+      </article>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section-padding px-6 md:px-12 bg-darker relative overflow-hidden w-full">
-        <div class="container-max">
-            <div class="mb-16 reveal-up">
-                <h2 class="section-title">03. <span class="text-white">Technical Projects</span></h2>
-                <div class="w-24 h-1 bg-primary rounded-full mt-4"></div>
-            </div>
+      <div class="projects">
+        <article class="project">
+          <div class="project-top">
+            <h3>Hybrid Football Analytics System</h3>
+            <a class="repo-link mono" href="https://github.com/islam-badawy-ibrahim/Hybrid-Football-Analytics-Market-Value-Prediction-System" target="_blank" rel="noopener noreferrer">repo ↗</a>
+          </div>
+          <p>Market-value prediction for football players: engineered features from performance and market data, then a regression model to estimate value.</p>
+          <ul class="chips mono"><li>Python</li><li>regression</li><li>feature engineering</li></ul>
+        </article>
 
-            <div class="grid-3-cols">
+        <article class="project">
+          <div class="project-top">
+            <h3>Data Science Salaries Analysis</h3>
+            <a class="repo-link mono" href="https://github.com/islam-badawy-ibrahim/Data-Science-Salaries-Analysis" target="_blank" rel="noopener noreferrer">repo ↗</a>
+          </div>
+          <p>Exploratory analysis of data-science salaries across roles, experience levels and regions, with the charts that carry the findings.</p>
+          <ul class="chips mono"><li>Python</li><li>EDA</li><li>visualisation</li></ul>
+        </article>
 
-                <!-- Project 1 -->
-                <div class="project-card h-full reveal-up">
-                    <div
-                        class="project-content glass p-8 rounded-2xl h-full flex flex-col border border-white/5 group relative overflow-hidden transition-all duration-300 hover:border-primary/40">
-                        <div
-                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        </div>
-                        <div class="flex justify-between items-start mb-6">
-                            <i class="fas fa-folder text-4xl text-primary opacity-80"></i>
-                            <a href="https://github.com/islam-badawy-ibrahim/Hybrid-Football-Analytics-Market-Value-Prediction-System"
-                                target="_blank" rel="noopener noreferrer"
-                                aria-label="View Hybrid Football Analytics System on GitHub"
-                                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-white transition-colors">
-                                <span>View Repository</span>
-                                <i class="fab fa-github text-xl" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                        <h3
-                            class="font-outfit text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
-                            Hybrid Football Analytics System</h3>
-                        <p class="font-inter text-gray-400 text-sm mb-6 flex-grow">A sophisticated market value
-                            prediction system designed for football analytics.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto text-xs font-mono text-gray-500">
-                            <span>Data Science</span>
-                            <span>Analytics</span>
-                            <span>Prediction</span>
-                        </div>
-                    </div>
-                </div>
+        <article class="project">
+          <div class="project-top">
+            <h3>HRM Database System</h3>
+            <a class="repo-link mono" href="https://github.com/islam-badawy-ibrahim/HRM-Database-System" target="_blank" rel="noopener noreferrer">repo ↗</a>
+          </div>
+          <p>Relational schema and query layer for human-resource management — employees, departments, salaries — with SQL for the reporting queries.</p>
+          <ul class="chips mono"><li>SQL</li><li>database design</li></ul>
+        </article>
 
-                <!-- Project 2 -->
-                <div class="project-card h-full reveal-up delay-100">
-                    <div
-                        class="project-content glass p-8 rounded-2xl h-full flex flex-col border border-white/5 group relative overflow-hidden transition-all duration-300 hover:border-primary/40">
-                        <div
-                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        </div>
-                        <div class="flex justify-between items-start mb-6">
-                            <i class="fas fa-chart-line text-4xl text-primary opacity-80"></i>
-                            <a href="https://github.com/islam-badawy-ibrahim/Data-Science-Salaries-Analysis"
-                                target="_blank" rel="noopener noreferrer"
-                                aria-label="View Data Science Salaries Analysis on GitHub"
-                                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-white transition-colors">
-                                <span>View Repository</span>
-                                <i class="fab fa-github text-xl" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                        <h3
-                            class="font-outfit text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
-                            Data Science Salaries Analysis</h3>
-                        <p class="font-inter text-gray-400 text-sm mb-6 flex-grow">Comprehensive analysis of salary
-                            trends and data within the Data Science industry.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto text-xs font-mono text-gray-500">
-                            <span>Data Analysis</span>
-                            <span>Visualization</span>
-                        </div>
-                    </div>
-                </div>
+        <article class="project">
+          <div class="project-top">
+            <h3>Academic Management System</h3>
+            <a class="repo-link mono" href="https://github.com/islam-badawy-ibrahim/Academic-Management-System.cpp" target="_blank" rel="noopener noreferrer">repo ↗</a>
+          </div>
+          <p>C++ application for academic records — students, courses and grades — built on object-oriented design and file storage.</p>
+          <ul class="chips mono"><li>C++</li><li>OOP</li><li>data structures</li></ul>
+        </article>
 
-                <!-- Project 3 -->
-                <div class="project-card h-full reveal-up delay-200">
-                    <div
-                        class="project-content glass p-8 rounded-2xl h-full flex flex-col border border-white/5 group relative overflow-hidden transition-all duration-300 hover:border-primary/40">
-                        <div
-                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        </div>
-                        <div class="flex justify-between items-start mb-6">
-                            <i class="fas fa-university text-4xl text-primary opacity-80"></i>
-                            <a href="https://github.com/islam-badawy-ibrahim/Simple-Bank-OOP" target="_blank"
-                                rel="noopener noreferrer" aria-label="View Simple Bank System on GitHub"
-                                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-white transition-colors">
-                                <span>View Repository</span>
-                                <i class="fab fa-github text-xl" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                        <h3
-                            class="font-outfit text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
-                            Simple Bank System</h3>
-                        <p class="font-inter text-gray-400 text-sm mb-6 flex-grow">A robust banking system application
-                            demonstrating strong Object-Oriented Programming principles.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto text-xs font-mono text-gray-500">
-                            <span>C++</span>
-                            <span>OOP</span>
-                            <span>System Design</span>
-                        </div>
-                    </div>
-                </div>
+        <article class="project">
+          <div class="project-top">
+            <h3>Simple Bank System</h3>
+            <a class="repo-link mono" href="https://github.com/islam-badawy-ibrahim/Simple-Bank-OOP" target="_blank" rel="noopener noreferrer">repo ↗</a>
+          </div>
+          <p>Banking simulation with accounts, deposits, withdrawals and transaction history, written to practise clean object-oriented design.</p>
+          <ul class="chips mono"><li>C++</li><li>OOP</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
-                <!-- Project 4 -->
-                <div class="project-card h-full reveal-up">
-                    <div
-                        class="project-content glass p-8 rounded-2xl h-full flex flex-col border border-white/5 group relative overflow-hidden transition-all duration-300 hover:border-primary/40">
-                        <div
-                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        </div>
-                        <div class="flex justify-between items-start mb-6">
-                            <i class="fas fa-graduation-cap text-4xl text-primary opacity-80"></i>
-                            <a href="https://github.com/islam-badawy-ibrahim/Academic-Management-System.cpp"
-                                target="_blank" rel="noopener noreferrer"
-                                aria-label="View Academic Management System on GitHub"
-                                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-white transition-colors">
-                                <span>View Repository</span>
-                                <i class="fab fa-github text-xl" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                        <h3
-                            class="font-outfit text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
-                            Academic Management System</h3>
-                        <p class="font-inter text-gray-400 text-sm mb-6 flex-grow">Software solution developed in C++ to
-                            manage academic records and institutional data efficiently.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto text-xs font-mono text-gray-500">
-                            <span>C++</span>
-                            <span>Data Structures</span>
-                        </div>
-                    </div>
-                </div>
+  <!-- CERTIFICATIONS -->
+  <section class="section section-alt" id="certifications">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num mono">04</p>
+        <h2>Certifications</h2>
+      </div>
 
-                <!-- Project 5 -->
-                <div class="project-card h-full reveal-up delay-100">
-                    <div
-                        class="project-content glass p-8 rounded-2xl h-full flex flex-col border border-white/5 group relative overflow-hidden transition-all duration-300 hover:border-primary/40">
-                        <div
-                            class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        </div>
-                        <div class="flex justify-between items-start mb-6">
-                            <i class="fas fa-users-cog text-4xl text-primary opacity-80"></i>
-                            <a href="https://github.com/islam-badawy-ibrahim/HRM-Database-System" target="_blank"
-                                rel="noopener noreferrer" aria-label="View HRM Database System on GitHub"
-                                class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-white transition-colors">
-                                <span>View Repository</span>
-                                <i class="fab fa-github text-xl" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                        <h3
-                            class="font-outfit text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
-                            HRM Database System</h3>
-                        <p class="font-inter text-gray-400 text-sm mb-6 flex-grow">A sophisticated database system
-                            designed for Human Resource Management operations.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto text-xs font-mono text-gray-500">
-                            <span>SQL</span>
-                            <span>Database Design</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      <ul class="certs">
+        <li>
+          <span class="cert-issuer mono">Cisco</span>
+          <span class="cert-title">Introduction to Modern AI</span>
+          <span class="cert-date mono">Feb 2026</span>
+          <a class="cert-link mono" href="https://drive.google.com/file/d/1OTk06yde0vAUGcTL7e9sp0kjjPNrgC_4/view?usp=drive_link" target="_blank" rel="noopener noreferrer">certificate ↗</a>
+        </li>
+        <li>
+          <span class="cert-issuer mono">Cisco</span>
+          <span class="cert-title">Introduction to Data Science</span>
+          <span class="cert-date mono">Feb 2026</span>
+          <a class="cert-link mono" href="https://drive.google.com/file/d/18R-CvHgNCEbE2juT7PcS1W74sVtjguAx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">certificate ↗</a>
+        </li>
+        <li>
+          <span class="cert-issuer mono">EF SET</span>
+          <span class="cert-title">English Certificate, B2</span>
+          <span class="cert-date mono">B2</span>
+          <a class="cert-link mono" href="https://drive.google.com/file/d/1UEGHCdlVFYvkN_n-aIr3p9IATK0FISXL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">certificate ↗</a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- Footer & Contact -->
-    <footer id="contact"
-        class="section-padding px-6 md:px-12 relative overflow-hidden border-t border-white/5 bg-dark w-full">
-        <!-- Glow effect -->
-        <div
-            class="absolute bottom-0 left-1/2 w-full max-w-[100vw] h-64 bg-primary opacity-10 blur-[150px] pointer-events-none -translate-x-1/2 translate-y-1/2 rounded-t-full overflow-hidden">
-        </div>
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num mono">05</p>
+        <h2>Contact</h2>
+      </div>
 
-        <div class="container-max text-center relative z-10">
-            <h2 class="font-outfit text-4xl md:text-5xl font-bold text-white mb-6 reveal-up">Let's Connect</h2>
-            <p class="font-inter text-gray-400 max-w-xl mx-auto mb-12 reveal-up delay-100">
-                Currently open to networking, new opportunities, and discussing Data Science, Software Engineering, or
-                <span class="text-primary font-semibold">International Academic Opportunities.</span>
-            </p>
+      <div class="contact">
+        <p class="contact-lead">
+          Open to internships, junior machine-learning work and collaboration.
+          Email is the fastest way to reach me.
+        </p>
+        <p class="contact-email">
+          <a href="mailto:eslambadwy163@gmail.com">eslambadwy163@gmail.com</a>
+          <button class="copy" id="copyEmail" type="button" data-email="eslambadwy163@gmail.com">copy</button>
+        </p>
+        <ul class="socials mono">
+          <li><a href="https://github.com/islam-badawy-ibrahim" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/islam-badawy-ibrahim" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://instagram.com/eslam_baddwy" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+          <li><a href="https://facebook.com/eslam.badwy46" target="_blank" rel="noopener noreferrer">Facebook ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
 
-            <a href="mailto:eslambadwy163@gmail.com"
-                class="inline-block btn btn-primary px-8 py-4 text-lg mb-16 reveal-up delay-200">
-                <i class="fas fa-paper-plane mr-2"></i> Say Hello
-            </a>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="mono">© <span id="year">2026</span> Islam Badawy Ibrahim</p>
+    <p class="mono">Computer Science &amp; AI · Beni Suef University</p>
+  </div>
+</footer>
 
-            <div class="flex justify-center flex-wrap gap-6 mb-16 reveal-up delay-300">
-                <a href="https://www.linkedin.com/in/islam-badawy-ibrahim" target="_blank" rel="noopener noreferrer"
-                    class="social-link" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://github.com/islam-badawy-ibrahim" target="_blank" rel="noopener noreferrer"
-                    class="social-link" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://instagram.com/eslam_baddwy" target="_blank" rel="noopener noreferrer"
-                    class="social-link" aria-label="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://facebook.com/eslam.badwy46" target="_blank" rel="noopener noreferrer"
-                    class="social-link" aria-label="Facebook">
-                    <i class="fab fa-facebook-f"></i>
-                </a>
-            </div>
-
-            <div
-                class="font-inter text-sm text-gray-500 font-medium reveal-up delay-400 flex flex-col items-center gap-2">
-                <p>Designed & Developed by Islam Ibrahim | Built with AI Assistance</p>
-                <div class="text-xs tracking-widest text-primary/70 uppercase">Islam Ibrahim</div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
-
 </html>
